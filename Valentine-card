@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{ margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+body{ background:#F33A6A; min-height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+
+.card{ width:330px; background:#ffd6e5; border-radius:20px; padding:25px; text-align:center; display:none; position:relative; }
+.card.active{ display:block; }
+
+img{ width:160px; margin-bottom:10px; }
+
+h2{ font-size:26px; margin-bottom:10px; color:#811331; font-family:'Pacifico', cursive; }
+
+.handwrite2{ font-family:'Georgia',serif; font-size:28px; color:#DC143C; letter-spacing:1px; }
+
+p{ font-size:14px; color:#444; }
+
+.buttons{ margin-top:20px; display:flex; justify-content:center; gap:15px; }
+
+button{ padding:10px 26px; border:none; border-radius:25px; font-size:15px; cursor:pointer; transition:.3s; }
+
+.yes{ background:#ff3b5c; color:white; }
+.no{ background:#3b82f6; color:white; position:relative; }
+
+button:hover{ transform:scale(1.08); }
+
+/* Floating hearts CSS */
+.hearts{ position: absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; }
+
+.hearts span{ position:absolute; font-size:24px; animation: float 5s linear infinite; opacity:0.8; }
+.hearts span:nth-child(1){ left:10%; animation-delay:0s;}
+.hearts span:nth-child(2){ left:25%; animation-delay:1s;}
+.hearts span:nth-child(3){ left:40%; animation-delay:2s;}
+.hearts span:nth-child(4){ left:60%; animation-delay:3s;}
+.hearts span:nth-child(5){ left:80%; animation-delay:4s;}
+
+@keyframes float {
+ 0%{ transform: translate(0,100vh) scale(1); opacity:0.8;}
+ 25%{ transform: translate(20px,75vh) scale(1.1); opacity:0.9;}
+ 50%{ transform: translate(-15px,50vh) scale(1.2); opacity:1;}
+ 75%{ transform: translate(10px,25vh) scale(1.1); opacity:0.9;}
+ 100%{ transform: translate(0,-10vh) scale(1); opacity:0;}
+}
+
+:root {
+  --primary-pink: #ff8fab;
+  --soft-pink: #fb6f92;
+  --bg-cream: #ffe5ec;
+  --card-white: #ffffff;
+}
+
+.container { background-color: var(--card-white); padding: 30px; border-radius: 30px; text-align:center; width:90%; max-width:600px; }
+.gift-wrapper{ display:flex; justify-content:space-between; gap:10px; margin-top:20px; }
+.gift-box{ background-color: var(--bg-cream); padding:15px; border-radius:20px; cursor:pointer; transition: all 0.3s ease; flex:1;}
+.gift-box:hover{ transform: scale(1.05); background-color: var(--primary-pink); color:white;}
+#reveal-section{ display:none; margin-top:20px; padding-top:15px; border-top:2px dashed var(--primary-pink); animation: fadeIn 1s ease;}
+@keyframes fadeIn{from{ opacity:0; transform:translateY(10px);}to{opacity:1; transform:translateY(0);}}
+.btn-group{ margin-top:20px; position:relative; height:50px; }
+.btn-yes{ padding:12px 25px; border:none; border-radius:25px; font-size:1rem; font-weight:600; cursor:pointer; background-color: var(--soft-pink); color:white;}
+.btn-yes:hover{ background-color:#ff4d6d; transform:scale(1.1);}
+.btn-no{ background-color:#eee; color:#777; position:absolute;}
+.heart{ position: absolute; color: var(--soft-pink); font-size:20px; animation: float 5s linear infinite; opacity:0.5; z-index:-1;}
+#p5 { width: 80%; max-width: 600px; text-align: center; }
+
+</style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<audio id="valentineMusic" loop preload="auto">
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="card active" id="p1">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQby0VaV38XXvjWWdRlQnGkGxT8oBSKnuZ6Tw&s">
+  <h2>Will You be Mine? 🥺</h2>
+  <p>I want to spend all my days with you ❤️</p>
+  <div class="buttons">
+    <button class="yes" onclick="next(2)">YES</button>
+    <button class="no" id="noBtn">NO</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="p2">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsd3LI4moWCFd3orh_YDiDVkjP05MLoqp0MQ&s">
+  <h2 class="handwrite2">Are You Sure? 😳</h2>
+  <p>Think again carefully... 💕</p>
+  <div class="buttons">
+    <button class="yes" onclick="next(3)">YES</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="card" id="p3" style="background:#ffd6e5;">
+  <img src="data:image/jpeg;base64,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" style="width:180px; margin-bottom:15px;">
+
+  <h2 style="font-family:'Pacifico', cursive; font-size:28px; color:#811331;">Waittt 😍</h2>
+  <p style="font-size:16px; color:#444;">I have something special for you 💝</p>
+  <div class="buttons">
+    <button class="yes" onclick="next(4)">Show Me 💖</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="card" id="p4" style="background:#ffd6e5;">
+  <div class="hearts">
+    <span>❤️</span><span>💖</span><span>💘</span><span>💝</span><span>💕</span>
+  </div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNNQT1i74lgVuV5HVjbWOREe-Q-_We2aylKg&s" style="width:160px; margin-bottom:10px;">
+  <h2 class="handwrite2">Happy Valentine’s Day Babe! 💘</h2>
+  <p>Roses are red, violets are blue, 💐<br>I’m so grateful for someone as amazing as you! 💖</p>
+  <div class="buttons">
+    <button class="yes" onclick="next(5)">Next 💝</button>
+  </div>
+</div>
+
+<!-- PAGE 5: Gift Selection -->
+<div class="card" id="p5">
+  <div class="container">
+    <h1 style="font-family:'Dancing Script', cursive; color:var(--soft-pink); font-size:2.8rem;">Something for You</h1>
+    <div class="gift-wrapper">
+      <div class="gift-box" onclick="selectGift(1)"><span class="icon">🎁</span><p>Gift 1</p></div>
+      <div class="gift-box" onclick="selectGift(2)"><span class="icon">💝</span><p>Gift 2</p></div>
+      <div class="gift-box" onclick="selectGift(3)"><span class="icon">✉️</span><p>Gift 3</p></div>
+    </div>
+    <div id="reveal-section">
+      <h2 style="color:#ff4d6d;">Will you accept this gift?</h2>
+      <div class="btn-group">
+        <button class="btn-yes" onclick="showGiftImage()">Yes!</button>
+        <button class="btn-no" id="no-btn" onmouseover="moveNoButton()">No</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: Gift Display -->
+<div class="card" id="p6">
+  <div class="container">
+    <h1 style="font-family:'Dancing Script', cursive; color:var(--soft-pink); font-size:2.5rem;">💖</h1>
+    <div id="gift-image" style="text-align:center; margin-top:20px;"></div>
+  </div>
+</div>
+
+<script>
+let selectedGift = null;
+
+function next(n){
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.getElementById("p"+n).classList.add('active');
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+  let x = Math.random()*180 - 90;
+  let y = Math.random()*180 - 90;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+
+function createHearts(){
+  const icons=['❤️','💖','🌸','✨','💕'];
+  const h=document.createElement('div'); h.classList.add('heart');
+  h.innerText = icons[Math.floor(Math.random()*icons.length)];
+  h.style.left = Math.random()*100+'vw';
+  h.style.animationDuration = Math.random()*3+2+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(createHearts,300);
+
+function selectGift(num){
+  selectedGift = num;
+  document.getElementById('reveal-section').style.display = 'block';
+}
+
+function moveNoButton(){
+  const btn=document.getElementById('no-btn');
+  let x=Math.random()*(window.innerWidth-btn.offsetWidth-50);
+  let y=Math.random()*(window.innerHeight-btn.offsetHeight-50);
+  btn.style.position='fixed'; btn.style.left=x+'px'; btn.style.top=y+'px';
+}
+
+function showGiftImage(){
+  if(!selectedGift) return;
+  const giftImageDiv=document.getElementById('gift-image');
+  next(6);
+
+  if(selectedGift===1){
+    giftImageDiv.innerHTML=`<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRb3NZUFHv96K7nfSjGbZ0m09w1vCJf_SApgg&s",style="width:100%;border-radius:15px;">`;
+    setTimeout(()=>{giftImageDiv.innerHTML=''; next(5);},2000);
+
+  } else if(selectedGift===2){
+    giftImageDiv.innerHTML=`
+      <h2>💖 Catch the Hearts! 💖</h2>
+      <p>Click as many hearts as you can!</p>
+      <p id="score" style="font-weight:bold;">Score: 0</p>`;
+    let score=0, sd=document.getElementById('score');
+    const cw=giftImageDiv.offsetWidth, ch=200;
+    const timer=setInterval(()=>{
+      const ht=document.createElement('span');
+      ht.innerText='❤️';
+      ht.style.position='absolute';
+      ht.style.fontSize=Math.floor(Math.random()*24+20)+'px';
+      ht.style.left=Math.random()*(cw-30)+'px';
+      ht.style.top=Math.random()*(ch-30)+'px';
+      ht.style.cursor='pointer';
+      ht.addEventListener('click',()=>{
+        score++; sd.innerText=`Score: ${score}`; ht.remove();
+      });
+      giftImageDiv.appendChild(ht);
+      setTimeout(()=>ht.remove(),1000);
+    },200);
+
+    setTimeout(()=>{
+      clearInterval(timer);
+      giftImageDiv.innerHTML='';
+      alert(`Game over! You caught ${score} hearts 💖`);
+      next(5);
+    },2000);
+
+  } else if(selectedGift===3){
+    // Play music
+    const music = document.getElementById('valentineMusic');
+    music.play();
+
+    // Show love letter
+    giftImageDiv.innerHTML=`
+      <div style="padding:20px; background:#ffe5ec; border-radius:15px; font-family:'Dancing Script', cursive; font-size:1.2rem; color:#ff4d6d; line-height:1.5;">
+        <p>My dear love, 💌</p>
+         <p>From the moment we met, you’ve filled my life with joy and laughter. Every day with you feels like a dream come true. 💖</p>
+            <p>I am grateful for every smile, every hug, and every memory we create together. 🌹</p>
+            <p>Forever yours, ❤️</p>
+            <p style="text-align:right; margin-top:10px;">— Your Valentine</p>
+      </div>
+      <button style="margin-top:15px; padding:10px 20px;" onclick="closeLoveLetter()">Close 💖</button>
+    `;
+  }
+}
+
+function closeLoveLetter(){
+  const music = document.getElementById('valentineMusic');
+  music.pause();
+  music.currentTime=0;
+
+  // Exit website (redirect to goodbye screen)
+  document.body.innerHTML=`<div style="text-align:center; color:white; font-size:2rem; padding:20px;">❤️</div>`;
+  setTimeout(()=>{ window.close(); },1000);
+}
+</script>
+
+</body>
+</html>
